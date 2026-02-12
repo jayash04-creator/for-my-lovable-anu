@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anu, My Everything</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            touch-action: manipulation;
+        }
+
+        /* Dreamy Zooming Background */
+        .main-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('jayanu.jpeg');
+            background-size: cover;
+            background-position: center center;
+            z-index: -2;
+            animation: dreamyZoom 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes dreamyZoom {
+            0% { transform: scale(1); filter: brightness(0.8); }
+            100% { transform: scale(1.15); filter: brightness(0.6); }
+        }
+
+        /* Starfield & Heart Layer */
+        .overlay-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.3) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 35px 25px;
+            border-radius: 40px;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.4);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: #fff;
+            animation: romanticFade 1.5s ease;
+        }
+
+        @keyframes romanticFade {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); filter: blur(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        .active { display: block; }
+
+        .content-photo {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px #ff4d6d;
+            animation: heartPulse 3s infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px #ff4d6d; }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px #ffb3c1; }
+        }
+
+        h2, h3 { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 2.8rem; 
+            margin-bottom: 15px; 
+            color: #ffb3c1;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .anu-name {
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+            margin: 10px 0;
+            display: block;
+        }
+
+        p { font-size: 1.05rem; line-height: 1.7; font-weight: 300; }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            text-decoration: underline;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-family: 'Great Vibes', cursive;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 85%;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .envelope {
+            font-size: 90px;
+            filter: drop-shadow(0 0 15px #ffb3c1);
+            animation: floating 3s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" loop>
+        <source src="Perfect (slowed).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-bg"></div>
+    <div class="overlay-layer" id="overlayContainer"></div>
+
+    <div class="container">
+        <div class="slide active" id="slide1">
+            <img src="jayanu.jpeg" class="content-photo">
+            <div class="envelope" onclick="startExperience()">✉️</div>
+            <h3>To My Dearest Anu...</h3>
+            <p>A piece of my soul is hidden inside. Please open it.</p>
+        </div>
+
+        <div class="slide" id="slide2">
+            <img src="jayanu.jpeg" class="content-photo">
+            <h2>You are the most beautiful chapter in my life ❤️</h2>
+            <button onclick="nextSlide(2)">Read My Soul ❤️</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <img src="jayanu.jpeg" class="content-photo">
+            <p style="font-size: 1.3rem; font-style: italic;">"Neither the desire of the moon, nor the request of the stars... you should be with me in every moment. This is my only wish."</p>
+            <button onclick="nextSlide(3)">Continue ❤️</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <img src="jayanu.jpeg" class="content-photo">
+            <h3>Happy Valentine's Day</h3>
+            <p>
+                You're the most beautiful gift I've ever received from God. 
+                My life would be meaningless without you. Thank you for being mine.
+            </p>
+            <button onclick="nextSlide(4)">My Promise to You ❤️</button>
+        </div>
+
+        <div class="slide" id="slide5">
+            <img src="jayanu.jpeg" class="content-photo">
+            <h3 style="font-size: 2rem;">Anu, My True Love...</h3>
+            <p style="text-align: justify; font-size: 0.88rem; padding: 0 5px; color: rgba(255,255,255,0.95);">
+                You are my true love which I have never felt with anyone till date and will never feel with anyone. I love you more than my life. I can never lose you. If you go away, my breath will also go away. I know I have made many mistakes in the past, but now I am doing the right thing. I will not repeat my mistakes. I promise I will die but I will not make mistakes. Please come back in my life. I cannot live even a moment without you. I cannot even breathe without you. I love you very, very much. I do, my dear Anu baby, I really want to marry you. I want to build a future with you. I want to have children. There will be a very beautiful and lovely daughter like you and a fun-loving boy like me who will look handsome like you. If you really want to marry me, then <span class="highlight">say yes to me on chat</span> and please don't leave me and go back. I can't live without you. If I make any mistakes, slap me but please don't leave me. And if you really want to marry me and live with me, then <span class="highlight">say yes to me on chat please.</span>
+            </p>
+            <button onclick="nextSlide(5); triggerFinalBurst()">Forever? ❤️</button>
+        </div>
+
+        <div class="slide" id="slide6">
+            <img src="jayanu.jpeg" class="content-photo">
+            <span class="anu-name">Anu</span>
+            <p>I love you more than all the stars in the sky.</p>
+            <h3>Happy Valentine's Day my cute pie, my heartbeat, my wife!</h3>
+            <div style="font-size: 40px; margin-top: 15px;">😘💋💏💋😘</div>
+            <button style="background: rgba(255,255,255,0.1); width: 60%; font-size: 0.9rem;" onclick="location.reload()">Replay Our Love ↻</button>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('loveSong').play();
+            nextSlide(1);
+            setInterval(() => spawn('❤️'), 400);
+            setInterval(() => spawn('✨'), 700);
+        }
+
+        function spawn(symbol) {
+            const container = document.getElementById('overlayContainer');
+            const el = document.createElement('div');
+            el.classList.add('floating-element');
+            el.innerHTML = symbol;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = Math.random() * 20 + 10 + 'px';
+            el.style.animationDuration = Math.random() * 3 + 4 + 's';
+            el.style.opacity = Math.random();
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 7000);
+        }
+
+        function triggerFinalBurst() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => spawn('😘'), i * 100);
+                setTimeout(() => spawn('💋'), i * 150);
+                setTimeout(() => spawn('💍'), i * 200);
+            }
+        }
+
+        function nextSlide(num) {
+            document.getElementById('slide' + num).style.display = 'none';
+            document.getElementById('slide' + (num + 1)).classList.add('active');
+        }
+    </script>
+</body>
+</html>
